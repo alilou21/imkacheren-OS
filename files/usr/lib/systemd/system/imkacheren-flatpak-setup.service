@@ -1,0 +1,14 @@
+[Unit]
+Description=imkacheren-OS : installation des applis Flatpak
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/imkacheren/flatpak-setup-v1.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/imkacheren-flatpak-setup
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

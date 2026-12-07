@@ -1,0 +1,18 @@
+#!/usr/bin/bash
+set -euo pipefail
+STAMP=/var/lib/imkacheren/flatpak-setup-v1.done
+[ -f "$STAMP" ] && exit 0
+
+# Flathub complet
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-modify --system --no-filter --enable flathub
+
+# Applis imkacheren-OS
+flatpak install --system --noninteractive --or-update flathub \
+  org.libreoffice.LibreOffice \
+  org.videolan.VLC \
+  org.gimp.GIMP \
+  com.obsproject.Studio
+
+mkdir -p /var/lib/imkacheren
+touch "$STAMP"

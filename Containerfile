@@ -3,16 +3,27 @@ FROM quay.io/fedora/fedora-silverblue:45
 # Identité de la distro
 RUN sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="imkacheren-OS 45"/' /usr/lib/os-release
 
-# Paquets de base
-RUN rpm-ostree install htop fastfetch vim-enhanced && \
+# Dépôts : RPM Fusion Free + VS Code
+COPY files/etc/yum.repos.d/ /etc/yum.repos.d/
+RUN rpm-ostree install --idempotent distribution-gpg-keys && \
     ostree container commit
 
-# Fichiers perso (fond d'écran, logo, réglages)
+# Paquets : outils, VS Code, codecs
+RUN rpm-ostree install --idempotent \
+      htop fastfetch vim-enhanced btop wget p7zip p7zip-plugins \
+      code \
+      libavcodec-freeworld gstreamer1-plugins-bad-freeworld \
+      gstreamer1-plugins-ugly gstreamer1-plugin-libav && \
+    ostree container commit
+
+# Fichiers perso (fond d'écran, logos, réglages, service Flatpak)
 COPY files/ /
 RUN glib-compile-schemas /usr/share/glib-2.0/schemas
 RUN dconf update
+RUN chmod +x /usr/libexec/imkacheren-flatpak-setup && \
+    systemctl enable imkacheren-flatpak-setup.service
 
-# Thème de démarrage imkacheren (basé sur spinner)
+# Thème de démarrage imkacheren
 RUN T=/usr/share/plymouth/themes && \
     cp -a $T/spinner $T/imkacheren && \
     mv $T/imkacheren/spinner.plymouth $T/imkacheren/imkacheren.plymouth && \
