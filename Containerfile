@@ -10,7 +10,7 @@ RUN rpm-ostree install --idempotent distribution-gpg-keys && \
 
 # Paquets : outils, VS Code, codecs
 RUN rpm-ostree install --idempotent \
-      htop fastfetch vim-enhanced btop wget p7zip p7zip-plugins \
+      htop distrobox fastfetch vim-enhanced btop wget p7zip p7zip-plugins \
       code \
       libavcodec-freeworld gstreamer1-plugins-bad-freeworld \
       gstreamer1-plugins-ugly gstreamer1-plugin-libav && \
