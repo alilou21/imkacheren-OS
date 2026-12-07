@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>imkacheren-OS</title>
+<meta name="description" content="imkacheren-OS : une distribution Linux personnelle basée sur Fedora Silverblue.">
+<style>
+  :root { --bg:#0b1426; --card:#122039; --text:#e6edf7; --muted:#9fb0c9; --accent:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { padding:80px 0 50px; text-align:center;
+    background:radial-gradient(ellipse at top, rgba(59,130,246,.25), transparent 60%); }
+  h1 { font-size:3rem; margin:0 0 10px; letter-spacing:-1px; }
+  h1 span { color:var(--accent); }
+  .tag { color:var(--muted); font-size:1.15rem; margin:0 auto 28px; max-width:560px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; margin:4px; }
+  .btn.alt { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+  section { padding:34px 0; }
+  h2 { font-size:1.6rem; margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:var(--card); border-radius:12px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  ol { padding-left:20px; }
+  li { margin-bottom:14px; }
+  pre { background:#060d1b; border:1px solid #1d2c4a; border-radius:10px; padding:14px; overflow-x:auto; margin:8px 0 0; }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92rem; color:#cfe1ff; }
+  footer { padding:36px 0 50px; text-align:center; color:var(--muted); font-size:.9rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>imkacheren<span>-OS</span></h1>
+    <p class="tag">Une distribution Linux personnelle, basée sur Fedora Silverblue 45. Sombre, propre, prête à l'emploi.</p>
+    <a class="btn" href="#installation">Installer</a>
+    <a class="btn alt" href="https://github.com/alilou21/imkacheren-os">Code source</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Ce qui est inclus</h2>
+    <div class="grid">
+      <div class="card"><h3>Bureau GNOME</h3><p>Thème sombre, accent bleu, fond d'écran et écrans de démarrage et de connexion imkacheren.</p></div>
+      <div class="card"><h3>Applications</h3><p>Firefox, LibreOffice, VLC, GIMP, OBS Studio et VS Code.</p></div>
+      <div class="card"><h3>Multimédia</h3><p>Codecs audio et vidéo installés (RPM Fusion Free).</p></div>
+      <div class="card"><h3>Outils</h3><p>htop, btop, fastfetch, vim, wget, p7zip et Distrobox.</p></div>
+      <div class="card"><h3>Système atomique</h3><p>Mises à jour sûres, avec retour à la version précédente en une commande.</p></div>
+      <div class="card"><h3>Mises à jour auto</h3><p>L'image est reconstruite chaque jour par GitHub.</p></div>
+    </div>
+  </section>
+
+  <section id="installation">
+    <h2>Installation</h2>
+    <ol>
+      <li><strong>Installer Fedora Silverblue 45</strong> depuis l'<a href="https://fedoraproject.org/atomic-desktops/silverblue/">ISO officielle</a>.</li>
+      <li><strong>Basculer sur imkacheren-OS</strong> dans un terminal :
+        <pre><code>sudo bootc switch ghcr.io/alilou21/imkacheren-os:latest</code></pre></li>
+      <li><strong>Redémarrer</strong> :
+        <pre><code>systemctl reboot</code></pre></li>
+    </ol>
+    <p>Au premier démarrage, reste connecté à Internet quelques minutes : LibreOffice, VLC, GIMP et OBS s'installent en arrière-plan.</p>
+  </section>
+
+  <section>
+    <h2>Mises à jour et retour arrière</h2>
+    <pre><code>sudo bootc upgrade &amp;&amp; systemctl reboot   # mettre à jour
+sudo bootc rollback &amp;&amp; systemctl reboot  # revenir en arrière</code></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Projet personnel, non affilié au projet Fedora ni à Red Hat.<br>
+    <a href="https://github.com/alilou21/imkacheren-os">github.com/alilou21/imkacheren-os</a>
+  </div>
+</footer>
+</body>
+</html>
