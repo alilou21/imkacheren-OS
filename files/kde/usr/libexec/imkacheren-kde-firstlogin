@@ -10,15 +10,34 @@ plasma-apply-colorscheme BreezeDark
 kwriteconfig6 --file kdeglobals --group General --key AccentColor "59,130,246"
 plasma-apply-wallpaperimage /usr/share/backgrounds/imkacheren/wallpaper.png
 
-LAUNCHERS="applications:org.mozilla.firefox.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:com.microsoft.VSCode.desktop"
+# Cherche le premier fichier .desktop qui existe vraiment parmi les noms possibles
+pick() {
+  for n in "$@"; do
+    for d in /usr/share/applications /var/lib/flatpak/exports/share/applications "$HOME/.local/share/flatpak/exports/share/applications"; do
+      [ -e "$d/$n" ] && { echo "applications:$n"; return; }
+    done
+  done
+}
+L=""
+for entry in "org.mozilla.firefox.desktop firefox.desktop" "org.kde.dolphin.desktop" "org.kde.konsole.desktop" "com.microsoft.VSCode.desktop code.desktop"; do
+  r=$(pick $entry)
+  [ -n "$r" ] && L="${L:+$L,}$r"
+done
+
 read -r -d '' SCRIPT <<JS
 var ps = panels();
 for (var i = 0; i < ps.length; i++) {
   var ws = ps[i].widgets();
   for (var j = 0; j < ws.length; j++) {
-    if (ws[j].type == "org.kde.plasma.icontasks" || ws[j].type == "org.kde.plasma.taskmanager") {
+    var t = ws[j].type;
+    if (t == "org.kde.plasma.icontasks" || t == "org.kde.plasma.taskmanager") {
       ws[j].currentConfigGroup = ["General"];
-      ws[j].writeConfig("launchers", "$LAUNCHERS");
+      ws[j].writeConfig("launchers", "$L");
+      ws[j].reloadConfig();
+    }
+    if (t == "org.kde.plasma.kickoff" || t == "org.kde.plasma.kicker" || t == "org.kde.plasma.kickerdash") {
+      ws[j].currentConfigGroup = ["General"];
+      ws[j].writeConfig("icon", "/usr/share/imkacheren/boot-logo.png");
       ws[j].reloadConfig();
     }
   }
