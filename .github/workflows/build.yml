@@ -11,7 +11,6 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_NAME: imkacheren-os
   REGISTRY: ghcr.io/${{ github.repository_owner }}
 
 jobs:
@@ -20,11 +19,19 @@ jobs:
     permissions:
       contents: read
       packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: imkacheren-os
+            base: quay.io/fedora/fedora-silverblue:45
+            desktop: gnome
+          - name: imkacheren-os-kde
+            base: quay.io/fedora/fedora-kinoite:45
+            desktop: kde
     steps:
       - name: Libérer de l'espace disque
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-          df -h /
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
 
       - uses: actions/checkout@v4
 
@@ -32,11 +39,14 @@ jobs:
         id: build
         uses: redhat-actions/buildah-build@v2
         with:
-          image: ${{ env.IMAGE_NAME }}
+          image: ${{ matrix.name }}
           tags: latest ${{ github.sha }}
           containerfiles: ./Containerfile
+          build-args: |
+            BASE_IMAGE=${{ matrix.base }}
+            DESKTOP=${{ matrix.desktop }}
 
-      - name: Publier l'image sur ghcr.io
+      - name: Publier sur ghcr.io
         uses: redhat-actions/push-to-registry@v2
         with:
           image: ${{ steps.build.outputs.image }}

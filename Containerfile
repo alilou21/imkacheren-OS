@@ -26,6 +26,11 @@ RUN if [ "$DESKTOP" = "gnome" ]; then \
     fi
 RUN chmod +x /usr/libexec/imkacheren-flatpak-setup && \
     systemctl enable imkacheren-flatpak-setup.service
+RUN if [ "$DESKTOP" = "kde" ]; then chmod +x /usr/libexec/imkacheren-kde-firstlogin; fi
+
+# Plymouth : s'assurer que le thème spinner existe (absent de certaines bases)
+RUN rpm -q plymouth-theme-spinner >/dev/null 2>&1 || \
+    (rpm-ostree install plymouth-theme-spinner && ostree container commit)
 
 # Thème de démarrage imkacheren
 RUN T=/usr/share/plymouth/themes && \

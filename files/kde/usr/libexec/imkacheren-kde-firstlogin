@@ -1,0 +1,31 @@
+#!/bin/bash
+# Réglages imkacheren-OS pour KDE Plasma, appliqués une seule fois par utilisateur
+STAMP="$HOME/.config/imkacheren-kde-setup-v1.done"
+[ -e "$STAMP" ] && exit 0
+
+for i in $(seq 1 30); do pgrep -x plasmashell >/dev/null && break; sleep 2; done
+sleep 5
+
+plasma-apply-colorscheme BreezeDark
+kwriteconfig6 --file kdeglobals --group General --key AccentColor "59,130,246"
+plasma-apply-wallpaperimage /usr/share/backgrounds/imkacheren/wallpaper.png
+
+LAUNCHERS="applications:org.mozilla.firefox.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:com.microsoft.VSCode.desktop"
+read -r -d '' SCRIPT <<JS
+var ps = panels();
+for (var i = 0; i < ps.length; i++) {
+  var ws = ps[i].widgets();
+  for (var j = 0; j < ws.length; j++) {
+    if (ws[j].type == "org.kde.plasma.icontasks" || ws[j].type == "org.kde.plasma.taskmanager") {
+      ws[j].currentConfigGroup = ["General"];
+      ws[j].writeConfig("launchers", "$LAUNCHERS");
+      ws[j].reloadConfig();
+    }
+  }
+}
+JS
+dbus-send --session --dest=org.kde.plasmashell --type=method_call \
+  /PlasmaShell org.kde.PlasmaShell.evaluateScript string:"$SCRIPT"
+
+mkdir -p "$HOME/.config"
+touch "$STAMP"
