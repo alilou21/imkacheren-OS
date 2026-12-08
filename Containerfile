@@ -1,10 +1,12 @@
-FROM quay.io/fedora/fedora-silverblue:45
+ARG BASE_IMAGE=quay.io/fedora/fedora-silverblue:45
+FROM ${BASE_IMAGE}
+ARG DESKTOP=gnome
 
 # Identité de la distro
 RUN sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="imkacheren-OS 45"/' /usr/lib/os-release
 
 # Dépôts : RPM Fusion Free + VS Code
-COPY files/etc/yum.repos.d/ /etc/yum.repos.d/
+COPY files/common/etc/yum.repos.d/ /etc/yum.repos.d/
 RUN rpm-ostree install --idempotent distribution-gpg-keys && \
     ostree container commit
 
@@ -16,10 +18,12 @@ RUN rpm-ostree install --idempotent \
       gstreamer1-plugins-ugly gstreamer1-plugin-libav && \
     ostree container commit
 
-# Fichiers perso (fond d'écran, logos, réglages, service Flatpak)
-COPY files/ /
-RUN glib-compile-schemas /usr/share/glib-2.0/schemas
-RUN dconf update
+# Fichiers communs (fond d'écran, logos, service Flatpak) puis fichiers du bureau choisi
+COPY files/common/ /
+COPY files/${DESKTOP}/ /
+RUN if [ "$DESKTOP" = "gnome" ]; then \
+      glib-compile-schemas /usr/share/glib-2.0/schemas && dconf update; \
+    fi
 RUN chmod +x /usr/libexec/imkacheren-flatpak-setup && \
     systemctl enable imkacheren-flatpak-setup.service
 
