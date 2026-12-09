@@ -48,3 +48,9 @@ dbus-send --session --dest=org.kde.plasmashell --type=method_call \
 
 mkdir -p "$HOME/.config"
 touch "$STAMP"
+
+# Recharger l'interface pour que le dock affiche les nouvelles icônes
+sleep 2
+systemctl --user restart plasma-plasmashell.service 2>/dev/null || {
+  kquitapp6 plasmashell; sleep 2; kstart plasmashell >/dev/null 2>&1 &
+}
