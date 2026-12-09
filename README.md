@@ -27,6 +27,15 @@ Distribution Linux personnelle basée sur **Fedora Silverblue 45** (bureau GNOME
 
 Au premier démarrage, laisser la machine connectée à Internet quelques minutes pour l'installation des applis Flatpak.
 
+## Variantes de bureau
+
+| Bureau | Image | Commande d'installation |
+|---|---|---|
+| GNOME (par défaut) | `ghcr.io/alilou21/imkacheren-os` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os:latest` |
+| KDE Plasma | `ghcr.io/alilou21/imkacheren-os-kde` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os-kde:latest` |
+
+Pour la version KDE, partir de **Fedora Kinoite 45** (https://fedoraproject.org/atomic-desktops/kinoite/) au lieu de Silverblue. On peut aussi passer d'un bureau à l'autre avec `bootc switch`, puis redémarrer.
+
 ## Mises à jour
 
 L'image est reconstruite chaque jour par GitHub Actions.

@@ -67,6 +67,14 @@
   </section>
 
   <section>
+    <h2>Deux bureaux au choix</h2>
+    <div class="grid">
+      <div class="card"><h3>GNOME</h3><p>Le bureau par défaut. Partir de Fedora Silverblue 45.</p><pre><code>sudo bootc switch ghcr.io/alilou21/imkacheren-os:latest</code></pre></div>
+      <div class="card"><h3>KDE Plasma</h3><p>Partir de <a href="https://fedoraproject.org/atomic-desktops/kinoite/">Fedora Kinoite 45</a>.</p><pre><code>sudo bootc switch ghcr.io/alilou21/imkacheren-os-kde:latest</code></pre></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Mises à jour et retour arrière</h2>
     <pre><code>sudo bootc upgrade &amp;&amp; systemctl reboot   # mettre à jour
 sudo bootc rollback &amp;&amp; systemctl reboot  # revenir en arrière</code></pre>
