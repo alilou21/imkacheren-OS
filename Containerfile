@@ -1,6 +1,7 @@
 ARG BASE_IMAGE=quay.io/fedora/fedora-silverblue:45
 FROM ${BASE_IMAGE}
 ARG DESKTOP=gnome
+ARG EXTRA=
 
 # Identité de la distro
 RUN sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="imkacheren-OS 45"/' /usr/lib/os-release
@@ -24,6 +25,13 @@ RUN rpm-ostree install --idempotent gstreamer1-plugins-ugly gstreamer1-plugin-li
 # En cas d'échec, l'image est quand même construite et le prochain build réessaiera.
 RUN rpm-ostree install --idempotent libavcodec-freeworld gstreamer1-plugins-bad-freeworld && \
     ostree container commit || echo "ATTENTION : codecs RPM Fusion non installes (RPM Fusion en avance sur Fedora)"
+
+# Variante Enlightenment : ajoutée par-dessus GNOME, choisie comme session à la connexion
+RUN if [ "$EXTRA" = "enlightenment" ]; then \
+      rpm-ostree install --idempotent enlightenment terminology \
+        xorg-x11-server-Xorg xorg-x11-drv-libinput && \
+      ostree container commit; \
+    fi
 
 # Fichiers communs (fond d'écran, logos, service Flatpak) puis fichiers du bureau choisi
 COPY files/common/ /

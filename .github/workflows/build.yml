@@ -29,6 +29,10 @@ jobs:
           - name: imkacheren-os-kde
             base: quay.io/fedora/fedora-kinoite:45
             desktop: kde
+          - name: imkacheren-os-enlightenment
+            base: quay.io/fedora/fedora-silverblue:45
+            desktop: gnome
+            extra: enlightenment
     steps:
       - name: Libérer de l'espace disque
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -45,6 +49,7 @@ jobs:
           build-args: |
             BASE_IMAGE=${{ matrix.base }}
             DESKTOP=${{ matrix.desktop }}
+            EXTRA=${{ matrix.extra }}
 
       - name: Publier sur ghcr.io
         uses: redhat-actions/push-to-registry@v2
