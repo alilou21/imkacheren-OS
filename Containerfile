@@ -10,18 +10,20 @@ COPY files/common/etc/yum.repos.d/ /etc/yum.repos.d/
 RUN rpm-ostree install --idempotent distribution-gpg-keys && \
     ostree container commit
 
-# Mise à jour des bibliothèques ffmpeg de la base (la base Kinoite peut être en retard sur RPM Fusion)
-RUN dnf5 -y upgrade --refresh 'libav*-free' 'libsw*-free' 'libpostproc-free' || true; \
-    dnf5 clean all; \
-    ostree container commit
-
-# Paquets : outils, VS Code, codecs
+# Paquets : outils et VS Code
 RUN rpm-ostree install --idempotent \
       htop distrobox fastfetch vim-enhanced btop wget p7zip p7zip-plugins \
-      code \
-      libavcodec-freeworld gstreamer1-plugins-bad-freeworld \
-      gstreamer1-plugins-ugly gstreamer1-plugin-libav && \
+      code && \
     ostree container commit
+
+# Codecs multimédia (partie Fedora)
+RUN rpm-ostree install --idempotent gstreamer1-plugins-ugly gstreamer1-plugin-libav && \
+    ostree container commit
+
+# Codecs RPM Fusion : essai séparé, car RPM Fusion peut être en avance sur Fedora.
+# En cas d'échec, l'image est quand même construite et le prochain build réessaiera.
+RUN rpm-ostree install --idempotent libavcodec-freeworld gstreamer1-plugins-bad-freeworld && \
+    ostree container commit || echo "ATTENTION : codecs RPM Fusion non installes (RPM Fusion en avance sur Fedora)"
 
 # Fichiers communs (fond d'écran, logos, service Flatpak) puis fichiers du bureau choisi
 COPY files/common/ /
