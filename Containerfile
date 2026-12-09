@@ -10,6 +10,11 @@ COPY files/common/etc/yum.repos.d/ /etc/yum.repos.d/
 RUN rpm-ostree install --idempotent distribution-gpg-keys && \
     ostree container commit
 
+# Mise à jour des bibliothèques ffmpeg de la base (la base Kinoite peut être en retard sur RPM Fusion)
+RUN dnf5 -y upgrade --refresh 'libav*-free' 'libsw*-free' 'libpostproc-free' || true; \
+    dnf5 clean all; \
+    ostree container commit
+
 # Paquets : outils, VS Code, codecs
 RUN rpm-ostree install --idempotent \
       htop distrobox fastfetch vim-enhanced btop wget p7zip p7zip-plugins \
