@@ -34,7 +34,7 @@ Au premier démarrage, laisser la machine connectée à Internet quelques minute
 | GNOME (par défaut) | `ghcr.io/alilou21/imkacheren-os` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os:latest` |
 | KDE Plasma | `ghcr.io/alilou21/imkacheren-os-kde` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os-kde:latest` |
 
-Pour la version KDE, partir de **Fedora Kinoite 45** (https://fedoraproject.org/atomic-desktops/kinoite/) au lieu de Silverblue. On peut aussi passer d'un bureau à l'autre avec `bootc switch`, puis redémarrer.
+Pour la version KDE, partir de **Fedora Kinoite 45** (https://fedoraproject.org/atomic-desktops/kinoite/) au lieu de Silverblue. Garde le même bureau pendant toute la vie de ton installation : pour changer de bureau, refais une installation propre (ne pas utiliser `bootc switch` entre GNOME et KDE, les comptes système ne sont pas compatibles).
 
 ## Mises à jour
 
