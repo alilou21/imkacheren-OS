@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="160" alt="Logo imkacheren-OS"></p>
+
 # imkacheren-OS
 
 Distribution Linux personnelle basée sur **Fedora Silverblue 45** (bureau GNOME, système atomique), construite avec bootc et publiée automatiquement par GitHub.
