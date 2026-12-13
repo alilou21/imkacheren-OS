@@ -4,7 +4,7 @@ ARG DESKTOP=gnome
 ARG EXTRA=
 
 # Identité de la distro
-RUN sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="imkacheren-OS 45"/' /usr/lib/os-release
+RUN sed -i -e 's/^PRETTY_NAME=.*/PRETTY_NAME="imkacheren-OS 45"/' -e 's/^LOGO=.*/LOGO=imkacheren-logo/' /usr/lib/os-release
 
 # Dépôts : RPM Fusion Free + VS Code
 COPY files/common/etc/yum.repos.d/ /etc/yum.repos.d/
