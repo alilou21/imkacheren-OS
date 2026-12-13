@@ -37,11 +37,11 @@ jobs:
       - name: Libérer de l'espace disque
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Construire l'image
         id: build
-        uses: redhat-actions/buildah-build@v2
+        uses: redhat-actions/buildah-build@v3
         with:
           image: ${{ matrix.name }}
           tags: latest ${{ github.sha }}
@@ -52,7 +52,7 @@ jobs:
             EXTRA=${{ matrix.extra }}
 
       - name: Publier sur ghcr.io
-        uses: redhat-actions/push-to-registry@v2
+        uses: redhat-actions/push-to-registry@v3
         with:
           image: ${{ steps.build.outputs.image }}
           tags: ${{ steps.build.outputs.tags }}
