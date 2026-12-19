@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Id": "imkacheren",
+        "Name": "imkacheren",
+        "Authors": [{ "Name": "imkacheren" }],
+        "License": "CC-BY-SA-4.0"
+    }
+}
