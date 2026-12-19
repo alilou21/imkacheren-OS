@@ -44,6 +44,7 @@ RUN chmod +x /usr/libexec/imkacheren-flatpak-setup && \
 RUN if [ "$DESKTOP" = "kde" ]; then chmod +x /usr/libexec/imkacheren-kde-firstlogin; fi
 RUN if [ "$DESKTOP" = "kde" ]; then rpm-ostree override remove kaccounts-fedora && ostree container commit; fi
 RUN if [ "$DESKTOP" = "kde" ]; then sed -i 's/^Image=Fedora$/Image=imkacheren/' /usr/share/plasma/look-and-feel/*/contents/defaults; fi
+RUN if [ "$DESKTOP" = "kde" ]; then sed -i 's#/usr/share/wallpapers/Fedora/#/usr/share/wallpapers/imkacheren/#g' /usr/lib/plasmalogin/defaults.conf; fi
 
 # Plymouth : s'assurer que le thème spinner existe (absent de certaines bases)
 RUN rpm -q plymouth-theme-spinner >/dev/null 2>&1 || \
