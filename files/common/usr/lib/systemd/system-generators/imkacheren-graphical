@@ -1,0 +1,8 @@
+#!/bin/sh
+# Anaconda (installation en mode texte) regle multi-user.target.
+# imkacheren-OS est un systeme de bureau : on demarre en mode graphique.
+# Pour garder le mode texte : sudo touch /etc/imkacheren-text-mode
+if [ "$(readlink /etc/systemd/system/default.target)" = "/usr/lib/systemd/system/multi-user.target" ] \
+   && [ ! -e /etc/imkacheren-text-mode ]; then
+    ln -sf /usr/lib/systemd/system/graphical.target "$2/default.target"
+fi
