@@ -72,4 +72,5 @@ RUN KVER=$(ls /usr/lib/modules | head -n1) && \
     chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 
 # Vérification de l'image
+RUN systemctl enable sshd
 RUN bootc container lint
