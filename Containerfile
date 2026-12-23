@@ -40,6 +40,7 @@ COPY files/${DESKTOP}/ /
 COPY files/enlightenment/ /tmp/imk-e/
 RUN if [ "$EXTRA" = "enlightenment" ]; then cp -a /tmp/imk-e/. / ; fi && rm -rf /tmp/imk-e
 RUN if [ "$EXTRA" = "enlightenment" ]; then sed -i 's/^Session=.*/Session=enlightenment/' /usr/share/accountsservice/user-templates/standard /usr/share/accountsservice/user-templates/administrator; fi
+RUN if [ "$EXTRA" = "enlightenment" ]; then rpm-ostree install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm && rpm-ostree install cairo-dock-freeworld && ostree container commit; fi
 RUN if [ "$DESKTOP" = "gnome" ]; then \
       glib-compile-schemas /usr/share/glib-2.0/schemas && dconf update; \
     fi
