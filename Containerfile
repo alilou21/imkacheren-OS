@@ -28,7 +28,7 @@ RUN rpm-ostree install --idempotent libavcodec-freeworld gstreamer1-plugins-bad-
 
 # Variante Enlightenment : ajoutée par-dessus GNOME, choisie comme session à la connexion
 RUN if [ "$EXTRA" = "enlightenment" ]; then \
-      rpm-ostree install --idempotent enlightenment terminology \
+      rpm-ostree install --idempotent enlightenment terminology cairo-dock \
         dbus-tools xorg-x11-server-Xorg xorg-x11-drv-libinput && \
       ostree container commit; \
     fi

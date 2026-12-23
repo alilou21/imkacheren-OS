@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Dock imkacheren
+Exec=cairo-dock -c
+Icon=cairo-dock
