@@ -35,8 +35,11 @@ Au premier démarrage, laisser la machine connectée à Internet quelques minute
 |---|---|---|
 | GNOME (par défaut) | `ghcr.io/alilou21/imkacheren-os` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os:latest` |
 | KDE Plasma | `ghcr.io/alilou21/imkacheren-os-kde` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os-kde:latest` |
+| Enlightenment | `ghcr.io/alilou21/imkacheren-os-enlightenment` | `sudo bootc switch ghcr.io/alilou21/imkacheren-os-enlightenment:latest` |
 
 Pour la version KDE, partir de **Fedora Kinoite 45** (https://fedoraproject.org/atomic-desktops/kinoite/) au lieu de Silverblue. Garde le même bureau pendant toute la vie de ton installation : pour changer de bureau, refais une installation propre (ne pas utiliser `bootc switch` entre GNOME et KDE, les comptes système ne sont pas compatibles).
+Pour la version Enlightenment, partir de Fedora Silverblue 45, comme pour GNOME. Elle contient aussi le bureau GNOME, au choix à l'écran de connexion. L'apparence imkacheren (barre, dock, fond d'écran) s'applique aux comptes créés après la bascule : crée un nouveau compte pour en profiter.
+
 
 ## Mises à jour
 
