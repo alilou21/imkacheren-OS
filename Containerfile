@@ -76,7 +76,7 @@ RUN KVER=$(ls /usr/lib/modules | head -n1) && \
     chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 
 # Vérification de l'image
-RUN rpm-ostree install --idempotent byobu neovim vim-enhanced && ostree container commit
-RUN if [ "$DESKTOP" = "kde" ]; then rpm-ostree install --idempotent kwrite kcalc gwenview okular; else rpm-ostree install --idempotent gnome-text-editor gnome-calculator loupe papers; fi && ostree container commit
+RUN rpm-ostree install --idempotent byobu neovim vim-enhanced 7zip unar zip unzip && ostree container commit
+RUN if [ "$DESKTOP" = "kde" ]; then rpm-ostree install --idempotent kwrite kcalc gwenview okular ark; else rpm-ostree install --idempotent gnome-text-editor gnome-calculator loupe papers file-roller; fi && ostree container commit
 RUN systemctl enable sshd
 RUN bootc container lint
