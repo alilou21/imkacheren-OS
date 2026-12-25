@@ -1,0 +1,7 @@
+FROM quay.io/fedora/fedora-bootc:45
+RUN dnf install -y anaconda anaconda-install-env-deps anaconda-dracut \
+    dracut-config-generic dracut-network net-tools squashfs-tools \
+    grub2-efi-x64-cdboot python3-mako 'lorax-templates-*' biosdevname \
+    prefixdevname && dnf clean all
+RUN mkdir -p /boot/efi && cp -a /usr/lib/efi/shim/*/EFI /boot/efi/ && cp -a /usr/lib/efi/grub2/*/EFI /boot/efi/
+RUN for d in mnt media; do if [ -L /$d ]; then rm /$d; fi; mkdir -p /$d; done
